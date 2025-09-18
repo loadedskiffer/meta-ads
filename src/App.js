@@ -1,25 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.jsx
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 
-function App() {
+function Home() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles.container}>
+      <h1>Test Meta App</h1>
+      <p>This is a sandbox test app for Meta Marketing API integration.</p>
+      <Link to="/privacy" style={styles.link}>View Privacy Policy</Link>
     </div>
   );
 }
 
-export default App;
+function PrivacyPolicy() {
+  return (
+    <div style={styles.container}>
+      <h1>Privacy Policy</h1>
+      <p>
+        This is a test Privacy Policy for our sandbox app. We do not collect any personal data
+        in this testing environment.
+      </p>
+      <Link to="/" style={styles.link}>Back to Home</Link>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    maxWidth: "600px",
+    margin: "50px auto",
+    fontFamily: "Arial, sans-serif",
+    textAlign: "center",
+  },
+  link: {
+    display: "inline-block",
+    marginTop: "20px",
+    color: "#1877f2",
+    textDecoration: "none",
+    fontWeight: "bold",
+  },
+};
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+      </Routes>
+    </Router>
+  );
+}
